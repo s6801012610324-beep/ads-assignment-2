@@ -31,34 +31,15 @@ def total_file_size(node: dict[str, Any], ext: str | None = None) -> int:
 
 
 def find_first_at_least(sorted_data: list[int], target: int) -> int:
-    """Return the smallest index i in [0, len(sorted_data)] such that
-    sorted_data[i] >= target (or len(sorted_data) if every element is < target).
+    low = 0
+    high = len(sorted_data)
 
-    Context (Eliminating Tail Recursion):
-      Consider this tail-recursive binary search for the lower bound:
+    while low < high:
+        mid = (low + high) // 2
 
-          def _rec(data, target, low, high):
-              if low >= high:
-                  return low
-              mid = (low + high) // 2
-              if data[mid] < target:
-                  return _rec(data, target, mid + 1, high)
-              else:
-                  return _rec(data, target, low, mid)
+        if sorted_data[mid] < target:
+            low = mid + 1
+        else:
+            high = mid
 
-    Requirements:
-      - Eliminate tail recursion: implement ITERATIVELY using a `while` loop
-        (do NOT call find_first_at_least recursively and do NOT import `bisect`).
-      - Must handle empty lists, duplicate values, and targets smaller/larger
-        than all elements.
-
-    Examples:
-      find_first_at_least([1, 3, 3, 3, 7, 9], 3)  -> 1
-      find_first_at_least([1, 3, 3, 3, 7, 9], 4)  -> 4
-      find_first_at_least([1, 3, 3, 3, 7, 9], 10) -> 6
-      find_first_at_least([], 5)                  -> 0
-
-    Target Time Complexity: O(log n) | Target Space Complexity: O(1)
-    """
-    # TODO (Commit 5): Implement iteratively (eliminating tail recursion) in O(log n) time, O(1) space
-    pass
+    return low
