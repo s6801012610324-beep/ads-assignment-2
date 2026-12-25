@@ -4,23 +4,16 @@ from typing import Any
 
 
 def fast_power_mod(base: int, exp: int, mod: int) -> int:
-    """Compute (base ** exp) % mod using RECURSIVE repeated squaring.
+    if exp == 0:
+        return 1 % mod
 
-    Requirements:
-      - Must be implemented recursively (linear recursion).
-      - Do NOT use the built-in pow() function or the ** operator.
-      - Handle exp == 0 (note: if mod == 1, return 0; otherwise 1 % mod).
-      - Must handle very large exponents (up to exp = 10**18) in O(log exp) time.
+    half = fast_power_mod(base, exp // 2, mod)
+    result = (half * half) % mod
 
-    Examples:
-      fast_power_mod(2, 13, 1000) -> 192   (since 2^13 = 8192, 8192 % 1000 = 192)
-      fast_power_mod(3, 0, 7)     -> 1
-      fast_power_mod(5, 10, 1)    -> 0
+    if exp % 2 == 1:
+        result = (result * base) % mod
 
-    Target Time Complexity: O(log exp)
-    """
-    # TODO (Commit 3): Implement recursive repeated squaring in O(log exp) time
-    pass
+    return result
 
 
 def total_file_size(node: dict[str, Any], ext: str | None = None) -> int:
